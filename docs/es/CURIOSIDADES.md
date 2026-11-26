@@ -1,6 +1,8 @@
-# Hallazgos
+# Curiosidades
 
-## El cargador no lee la cinta: monta un puente en la pila
+## Hallazgos
+
+### El cargador no lee la cinta: monta un puente en la pila
 
 El BIOS del MSX solo carga la primera pieza, la de `0xD800`. Las otras cuatro
 las lee ella, y lo hace con un truco.
@@ -33,7 +35,7 @@ Y el mismo puente sirve para tres llamadas distintas, porque **se reescribe**:
 - `0xD8B5` mete un `0xF3` y lo convierte en **STMOTR** con `a` a cero, o sea
   parar el motor.
 
-## Hay un cargador rápido que no se usa
+### Hay un cargador rápido que no se usa
 
 En `0xD8D5` hay una rutina que lee el bit de la cinta **a mano**: espera el
 flanco del puerto `0xA2`, que es por donde el PSG devuelve la entrada de
@@ -46,15 +48,15 @@ no cae ni una muestra.
 
 Es un cargador rápido que se quedó dentro sin usarse.
 
-## La barra de carga es el borde de la pantalla
+### La barra de carga es el borde de la pantalla
 
 Mientras lee, `0xD8A7` saca el byte bajo de lo que queda por **el registro 7
 del VDP**. No hay barra dibujada ni casillas que pintar: el color del borde va
 cambiando solo, y eso es todo el indicador de progreso.
 
-## La rutina que dibuja la pista se reescribe a sí misma
+### La rutina que dibuja la pista se reescribe a sí misma
 
-Contado entero en [El código](EL-CODIGO.html). En resumen: los `ld a,000h` que
+Contado entero en [El código](POR-DENTRO.html). En resumen: los `ld a,000h` que
 sacan los píxeles por el puerto del VDP **no leen nada**; una rutina anterior
 les escribe el valor dentro de la instrucción, fila a fila.
 
@@ -62,14 +64,14 @@ Son **siete operandos** escritos a mano en la misma rutina de dibujo. Y hay dos
 más en otros sitios: el volumen del canal de sonido (`0x81CF` sobre `0x81C6`) y
 el color de una línea de texto (`0x9695` sobre un `nop` de `0x9808`).
 
-## Una sola rutina mira las ochenta teclas
+### Una sola rutina mira las ochenta teclas
 
 `0xBF62` **fabrica el opcode**: de los tres bits bajos del código de tecla saca
 el número de bit, lo sube al hueco que le toca, le pega un `0x47` —que es
 `bit 0,a`— y escribe el resultado en `0xBF85`, la instrucción que ejecuta dos
 líneas más abajo.
 
-## Catorce pistas en 3.494 bytes
+### Catorce pistas en 3.494 bytes
 
 Las catorce suman 3.494 filas de cinco casillas. Ocupan 3.494 bytes, uno por
 fila, porque **no guardan casillas sino índices** a una tabla de filas que vive
@@ -78,7 +80,7 @@ en los últimos 0x800 bytes de la carga.
 Se ven todas, dibujadas desde esos bytes, en [Las 14
 pistas](LAS-PISTAS.html).
 
-## El color de la pantalla de carga va comprimido ocho a uno
+### El color de la pantalla de carga va comprimido ocho a uno
 
 En SCREEN 2 la tabla de color son 0x1800 bytes. La pantalla de carga guarda
 **0x300**: un byte por patrón, porque las ocho filas llevan el mismo color, y
@@ -92,7 +94,7 @@ en el nibble alto y otra en el bajo— para poder pegarlos con un `or`. Los bits
 **La misma paleta está en el juego**, en `0x9593`, byte por byte, aunque sean
 piezas distintas de la cinta.
 
-## Los patrones van transpuestos
+### Los patrones van transpuestos
 
 El bucle que vuelca los patrones a la VRAM lee ocho bytes con `inc h`, no con
 `inc hl`: **saltando de 256 en 256**. Y solo después pasa al patrón siguiente.
@@ -102,7 +104,7 @@ O sea que el byte `(base + fila*0x100 + patrón)` es la fila `fila` del patrón
 carga sale a ruido. Pasa en la pantalla de carga (`0x8858`), en el juego
 (`0x9522`) y en el búfer del rótulo que desfila (`0x961A`).
 
-## El color de las estrellas sale del registro R
+### El color de las estrellas sale del registro R
 
 `0x90DE` toma el contador de refresco de la DRAM, lo sube al nibble alto y lo
 escribe en la tabla de color. Cada estrella sale del color que toque, sin
@@ -110,7 +112,7 @@ gastar un byte en decidirlo. Y el generador de números al azar de `0x908E` hace
 lo mismo: mezcla su semilla con R, así que dos partidas no salen iguales aunque
 se arranque igual.
 
-## El juego dice quién lo hizo
+### El juego dice quién lo hizo
 
 El rótulo que desfila en el título —de `0x9E69` a `0xA29D`— da los créditos
 enteros:
@@ -125,7 +127,7 @@ Y sigue con las teclas —**Q-Left, W-right, P-Up, L-Down and Space to jump**—
 con una queja sobre lo difíciles que son los niveles, con un *P.S don't forget
 to read the P.S OK or you'll be sorry!* y con un **Hello Mum!** al final.
 
-## Las pistas llevan el nombre de quien las hizo
+### Las pistas llevan el nombre de quien las hizo
 
 Los catorce nombres, en `0xA4CB`:
 
@@ -137,7 +139,7 @@ MARK'S MOTOROLA · **CHRIS'S CUL-DE-SAC** · WELL I NEVER · SHRIGGLES'S SHRIGGL
 Terry Lloyd, Pete Harrap, Greg Holmes, Shaun Hollingworth y Chris Kerry salen
 todos en los créditos.
 
-## El cartel del modo de trampas está, pero no se puede ver
+### El cartel del modo de trampas está, pero no se puede ver
 
 El rótulo bromea con que *there may be a Cheat mode but I doubt it*. Y el cartel
 está: en `0x9CE6`, **FOOLED YOU!    YOU ARE NOW IN CHEAT MODE**, pegado al
@@ -170,7 +172,7 @@ por ahí, y apretando CTRL+STOP sí.
 
 El texto viajó en la conversión; el disparador, no.
 
-## Dos kilobytes de memoria vieja, grabados en la cinta
+### Dos kilobytes de memoria vieja, grabados en la cinta
 
 La pieza que trae las pistas mide 10.240 bytes pero **solo usa la mitad de
 arriba**: lo único que hace su código es llevar los 0x2000 de `0x9000` a la RAM
@@ -189,7 +191,77 @@ que ya estaban en memoria.
 Lo mismo pasa, más pequeño, con las colas del cargador (143 bytes) y del
 buscador de RAM (175): ninguna instrucción las lee.
 
-## La pantalla de carga lleva firma
+### La pantalla de carga lleva firma
 
 **STEVE.**, abajo a la derecha y en letra pequeña. Es lo único de toda la cinta
 con nombre de persona que no esté en el rótulo que desfila.
+
+## Preguntas abiertas
+
+Los 38.299 bytes están explicados y los cinco listados reproducen la cinta byte
+a byte. Lo que sigue no son huecos del desensamblado: son cosas que el juego
+hace y de las que no se ha medido el **porqué**, o que no se han podido
+alcanzar.
+
+### ~~Cómo se entra en el modo de trampas~~ — cerrada
+
+No se entra. El cartel de `0x9CE6` es inalcanzable: ninguna instrucción de la
+cinta carga nada de la página `0x9C`, ninguna de las doce comprobaciones de
+tecla mira la Z, la X ni la C —la combinación del C64—, y un vigía de lectura
+sobre el bloque no anota nada con las tres teclas mantenidas en el título, en
+las opciones y en la partida. Medido, con su control, en
+[Hallazgos](CURIOSIDADES.html).
+
+### Seis rutinas a las que no se sabe cómo se llega
+
+`0x81A5`, `0x8CBE`, `0x93DC`, `0x9722`, `0x973F` y `0x9DAD` desensamblan como
+rutinas completas y coherentes —empiezan por una instrucción válida, tocan las
+mismas variables que el resto del juego y rematan en `ret`—, pero:
+
+- no aparecen en ningún `call`, `jp`, `ld hl,` ni como word suelta en los 20.248
+  bytes de la pieza;
+- no hay ningún salto relativo del código trazado que caiga en ellas;
+- y con puntos de ruptura en la máquina y el juego en marcha noventa segundos
+  **no se entra en ninguna**.
+
+O son de pantallas que la prueba no llegó a tocar —el fin de partida, la tabla
+de récords— o son código muerto. Se declaran como código porque lo son; de
+dónde se llega a ellas, no se sabe.
+
+### El cargador rápido que no se usa
+
+`0xD8D5` lee el bit de la cinta a mano por el puerto `0xA2`, y está medido que
+**no se ejecuta**. Lo que no se sabe es si es el cargador de otra versión del
+juego, un resto de las pruebas, o un camino alternativo que se activa en alguna
+condición que no hemos dado.
+
+### El quinto byte de las cabeceritas
+
+Cada pieza va precedida de ocho bytes: `0xFE`, la dirección de carga, la
+longitud, **un byte más** y dos ceros. El cargador solo lee cuatro (`ld
+de,00004h`), así que ese quinto byte no lo mira nadie durante la carga.
+
+Los cuatro valores que toma son `0x6E`, `0x6B`, `0x5E` y `0xC1`. Tiene pinta de
+suma de control —el cargador lleva una en `b` mientras lee (`0xD8A5`)—, pero
+como no se compara con nada, no se puede afirmar.
+
+### Los 768 bytes de la tabla de filas que no se usan
+
+La tabla de filas ocupa 0x800 bytes, o sea 409 filas de cinco. El índice más
+alto que usa cualquiera de las catorce pistas es **173**. De la 174 en adelante
+hay filas montadas que ninguna pista nombra: ¿son de pistas que se cayeron, o
+simplemente relleno?
+
+### Cuánto se juega de verdad de cada pista
+
+Las catorce están dibujadas enteras, pero no se ha medido si el juego las
+recorre completas o si el final llega antes. El `0xFF` que cierra cada lista es
+lo que hace que `0x8B1B` marque el final de pista, así que en principio sí, pero
+no se ha comprobado corriendo.
+
+### Quién es STEVE
+
+La pantalla de carga lleva esa firma abajo a la derecha. En los créditos del
+rótulo que desfila no aparece ningún Steve: los que salen son Shaun
+Hollingworth, Colin Dooley, Peter Harrap, Chris Kerry, Greg Holmes, Terry Lloyd
+y Shaun Southern.

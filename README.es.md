@@ -64,7 +64,7 @@ Están dibujadas **las catorce pistas** enteras.
 - **Dos kilobytes de memoria vieja** se grabaron en la cinta por accidente.
 
 Todo, con su medida, en
-[Hallazgos](https://antxiko.github.io/Trailblazer-disassembly/es/HALLAZGOS.html).
+[Hallazgos](https://antxiko.github.io/Trailblazer-disassembly/es/CURIOSIDADES.html).
 
 ## Licencia y crédito
 

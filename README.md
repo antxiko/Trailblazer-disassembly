@@ -62,7 +62,7 @@ All **fourteen tracks** are drawn, whole.
 - **Two kilobytes of stale memory** got recorded onto the tape by accident.
 
 The lot, with its measurements, in
-[Findings](https://antxiko.github.io/Trailblazer-disassembly/FINDINGS.html).
+[Findings](https://antxiko.github.io/Trailblazer-disassembly/CURIOSITIES.html).
 
 ## Licence and credit
 
